@@ -1,0 +1,16 @@
+{
+  "name": "route-app-ack-unknown-target",
+  "direction": "server-routing",
+  "frame": {
+    "type": "app-ack",
+    "cid": "phone-3f2a1c00-0007-4a1b-8c2d-000000000001-31",
+    "targetConnectionId": "nonexistent",
+    "phase": "applied",
+    "code": null
+  },
+  "expect": {
+    "delivered": false,
+    "log": "app_ack_undelivered",
+    "crash": false
+  }
+}

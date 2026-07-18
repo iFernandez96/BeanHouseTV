@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#17100e">
+  <title>BeanHouseTV</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand" aria-label="BeanHouseTV"><img src="assets/beanhouse-cats.png" alt=""><span class="brand-copy"><strong>BeanHouse</strong><small>TV</small></span></div>
+    <nav aria-label="Main navigation">
+      <button class="nav-item active" data-route="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.3 12 4l9 7.3V21h-6v-6H9v6H3z"/></svg><span>Home</span></button>
+      <button class="nav-item" data-route="library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM7 8h4v3H7zm6 0h4v3h-4zM7 13h4v3H7zm6 0h4v3h-4z"/></svg><span>Library</span></button>
+      <button class="nav-item" data-route="sources"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v4H5zm-2 6h18v6H3zm4 1.5h3v3H7z"/></svg><span>Sources</span></button>
+      <button class="nav-item" data-route="queue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h10v2H5zm0 6h10v2H5zm0 6h10v2H5zm12-9 5 3-5 3z"/></svg><span>Up Next</span></button>
+      <button class="nav-item" data-route="transfers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 4-5 5 5 5v-3h7V7H7zm10 6v3h-7v4h7v3l5-5z"/></svg><span>Transfers</span></button>
+      <button class="nav-item" data-route="devices"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM9 6v10h6V6zm2 12h2v1h-2z"/></svg><span>Devices</span></button>
+      <button class="nav-item" data-route="storage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zm2 2v3h12V7zm0 6v4h12v-4z"/></svg><span>Storage</span></button>
+    </nav>
+    <button class="nav-item settings-link" data-route="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10.3 2 .5 2.1a8 8 0 0 1 2.4 0L13.7 2l2.6 1.1-.9 2a8 8 0 0 1 1.7 1.7l2-.9L20.2 8l-2 1a8 8 0 0 1 0 2l2 1-1.1 2.2-2-.8a8 8 0 0 1-1.7 1.7l.9 2-2.6 1.1-.5-2.1a8 8 0 0 1-2.4 0l-.5 2.1-2.6-1.1.9-2a8 8 0 0 1-1.7-1.7l-2 .8L3.8 12l2-1a8 8 0 0 1 0-2l-2-1 1.1-2.1 2 .9a8 8 0 0 1 1.7-1.7l-.9-2zM12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6"/></svg><span>Settings</span></button>
+  </aside>
+  <div class="shell">
+    <header><div><div class="kicker" id="kicker" hidden></div><h1 id="page-title">BeanHouseTV</h1></div><div class="header-status"><button id="transfer-pill" class="transfer-pill" data-route="transfers" aria-live="polite" hidden><span class="transfer-pulse"></span><b>Incoming</b><small></small></button><div id="receiver-pill" class="receiver-pill" role="status" aria-live="polite"><span></span><b>Connecting</b></div></div></header>
+    <main id="page"></main>
+  </div>
+  <div id="modal-root"></div>
+  <script type="text/javascript" src="$WEBAPIS/webapis/webapis.js"></script>
+  <script src="js/media-parity.js"></script>
+  <script src="js/home-rails.js"></script>
+  <script src="js/preparation-request.js"></script>
+  <script src="js/subtitle-render.js"></script>
+  <script src="js/subtitle-cache.js"></script>
+  <script src="js/product-parity.js"></script>
+  <script src="js/structured-logging.js"></script>
+  <script src="js/spatial-navigation.js"></script>
+  <script src="js/app-control.js"></script>
+  <script src="js/photo-view.js"></script>
+  <script src="js/source-view.js"></script>
+  <script src="js/ambient-cats.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "cmd-open-remote",
+  "direction": "phone->tv",
+  "frame": {
+    "type": "app-command",
+    "cid": "phone-3f2a1c00-0007-4a1b-8c2d-000000000001-10",
+    "name": "open",
+    "args": {
+      "kind": "remote",
+      "mediaKey": "m-1001",
+      "name": "Spirited Away.mkv",
+      "remoteUrl": "http://192.0.2.166:8790/media?doc=abc&token=deadbeef",
+      "thumbnail": "http://192.0.2.166:8790/thumbnail?doc=abc",
+      "externalSubtitles": []
+    },
+    "ts": 1752686400123
+  },
+  "expect": {
+    "maps": "playMedia(remote item)",
+    "acks": [
+      "received",
+      "applied"
+    ]
+  }
+}

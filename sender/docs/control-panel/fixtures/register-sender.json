@@ -1,0 +1,12 @@
+{
+  "name": "register-sender",
+  "direction": "phone->server",
+  "frame": {
+    "type": "register",
+    "role": "sender",
+    "code": "DIRECT"
+  },
+  "expect": {
+    "reply": "registered"
+  }
+}

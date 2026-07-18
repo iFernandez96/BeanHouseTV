@@ -1,0 +1,22 @@
+{
+  "name": "tel-now-playing-idle",
+  "direction": "tv->all-phones",
+  "frame": {
+    "type": "app-telemetry",
+    "channel": "now-playing",
+    "seq": 415,
+    "ts": 1752686400123,
+    "data": {
+      "state": "idle",
+      "item": null,
+      "positionMs": 0,
+      "durationMs": 0,
+      "speed": 1,
+      "repeatMode": "off"
+    }
+  },
+  "expect": {
+    "apply": "nowPlaying",
+    "state": "idle"
+  }
+}

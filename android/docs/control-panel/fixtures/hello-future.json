@@ -1,0 +1,52 @@
+{
+  "name": "hello-future",
+  "direction": "tv->all-phones",
+  "frame": {
+    "type": "app-hello",
+    "protocol": {
+      "name": "beanhouse-app-remote",
+      "version": 2,
+      "min": 1
+    },
+    "app": {
+      "name": "BeanHouseTV",
+      "version": "0.7.0"
+    },
+    "capabilities": {
+      "dpad": true,
+      "transport": true,
+      "seekTo": true,
+      "open": true,
+      "queue": true,
+      "navigate": true,
+      "scroll": true,
+      "audioTracks": true,
+      "subtitleOnOff": true,
+      "subtitleDelay": true,
+      "subtitleSize": true,
+      "audioPreset": true,
+      "telemetry": [
+        "now-playing",
+        "screen",
+        "av-state",
+        "queue",
+        "health"
+      ]
+    },
+    "keymap": {
+      "back": 10009,
+      "enter": 13,
+      "up": 38,
+      "down": 40,
+      "left": 37,
+      "right": 39
+    }
+  },
+  "expect": {
+    "appRemoteEnabled": true,
+    "effectiveProtocol": 1,
+    "forwardCompatible": true,
+    "audioPreset": true,
+    "subtitleSize": true
+  }
+}

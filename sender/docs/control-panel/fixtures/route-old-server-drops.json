@@ -1,0 +1,18 @@
+{
+  "name": "route-old-server-drops",
+  "direction": "server-routing",
+  "frame": {
+    "type": "app-command",
+    "cid": "phone-3f2a1c00-0007-4a1b-8c2d-000000000001-33",
+    "name": "dpad",
+    "args": {
+      "key": "up"
+    },
+    "ts": 1752686400123
+  },
+  "expect": {
+    "error": false,
+    "delivered": false,
+    "note": "legacy server has no app-* branch; unknown type falls through and is silently dropped"
+  }
+}

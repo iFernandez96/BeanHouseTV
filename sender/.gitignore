@@ -1,0 +1,12 @@
+/node_modules/
+/diagnostics/
+/prepared/
+/navigation-audits/
+/public/BeamSender.apk
+.release-candidates/
+.env
+.env.*
+!.env.example
+*.log
+
+.samsung-remote-token

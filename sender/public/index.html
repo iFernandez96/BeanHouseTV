@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#211713">
+  <meta name="description" content="House Courier sends family videos directly to BeanHouseTV over your private home network.">
+  <title>BeanHouseTV — House Courier</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e58d3e'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='25' font-family='serif' font-weight='700' fill='%23211713'%3EBH%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="direct.css">
+</head>
+<body>
+  <div class="ambient ambient-amber" aria-hidden="true"></div>
+  <div class="ambient ambient-sage" aria-hidden="true"></div>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <header class="masthead">
+      <div class="brand" aria-label="BeanHouseTV House Courier">
+        <span class="brand-mark" aria-hidden="true">BH</span>
+        <span class="brand-copy">
+          <strong>BeanHouseTV</strong>
+          <span>House Courier</span>
+        </span>
+      </div>
+      <div id="connection" class="badge idle" role="status" aria-live="polite">
+        <i aria-hidden="true"></i><span>Not connected</span>
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="page-heading">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true">●</span> PRIVATE HOUSE DELIVERY</p>
+        <h1 id="page-heading">Movie night,<br><em>sent home.</em></h1>
+        <p class="hero-lede">House Courier carries a video straight from this device to BeanHouseTV. Nothing visits the cloud; it stays right here on your home network.</p>
+        <div class="family-key" aria-label="Private-network features">
+          <span><b class="cat-dot local"></b>Local</span>
+          <span><b class="cat-dot private"></b>Private</span>
+          <span><b class="cat-dot direct"></b>Direct</span>
+        </div>
+      </div>
+      <figure class="family-portrait public-portrait">
+        <div class="portrait-halo" aria-hidden="true"></div>
+        <div class="public-portrait-mark" aria-hidden="true">BH</div>
+        <figcaption><span>Local media delivery</span><strong>BeanHouseTV</strong></figcaption>
+      </figure>
+    </section>
+
+    <section class="courier-panel" aria-labelledby="courier-heading">
+      <div class="courier-heading">
+        <div>
+          <p class="eyebrow">HOUSE COURIER</p>
+          <h2 id="courier-heading">Three stops to the big screen</h2>
+        </div>
+        <p>Follow the route from left to right. Each stop opens when the one before it is ready.</p>
+      </div>
+
+      <div class="workspace">
+        <section class="card pair-card">
+          <div class="stage-top">
+            <span class="step">01</span>
+            <span class="stage-label">Find the room</span>
+          </div>
+          <div class="stage-copy">
+            <h3>Meet BeanHouseTV</h3>
+            <p>Call the courier and it will find the television on your private network.</p>
+          </div>
+          <div class="stage-action">
+            <form id="pair-form">
+              <button id="pair-button" type="submit">Connect House Courier</button>
+            </form>
+            <p id="pair-message" class="message" role="status" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section class="card file-card" id="file-card" aria-disabled="false">
+          <div class="stage-top">
+            <span class="step">02</span>
+            <span class="stage-label">Pack a feature</span>
+          </div>
+          <div class="stage-copy">
+            <h3>Choose the video</h3>
+            <p>Stage one feature or a whole movie night. House Courier previews what this browser can read before delivery.</p>
+          </div>
+          <label class="drop" id="drop" aria-disabled="false">
+            <input id="file" type="file" multiple accept="video/*,.mp4,.mkv,.mov,.m4v,.webm,.ts,.m2ts" aria-describedby="queue-help">
+            <span class="drop-illustration" aria-hidden="true"><i></i><b>＋</b></span>
+            <strong>Choose or drop videos</strong>
+            <small id="queue-help">Stage up to 50 files · nothing is uploaded to the cloud</small>
+          </label>
+          <div id="selection" class="selection queue-summary hidden" role="status" aria-live="polite">
+            <span class="selection-icon" aria-hidden="true">▶</span>
+            <div><strong id="filename">No videos staged</strong><span id="filesize"></span></div>
+            <button id="clear" type="button">Clear all</button>
+          </div>
+          <div id="queue" class="queue hidden" role="list" aria-label="Staged delivery queue"></div>
+          <p id="queue-message" class="message queue-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="card send-card disabled" id="send-card" aria-busy="false">
+          <div class="stage-top">
+            <span class="step">03</span>
+            <span class="stage-label">Send it home</span>
+          </div>
+          <div class="stage-copy">
+            <h3>Deliver to the screen</h3>
+            <p>Watch the handoff here. BeanHouseTV confirms the delivered size before placing it in the library.</p>
+          </div>
+          <div class="delivery-action">
+            <label class="batch-toggle" for="auto-advance">
+              <input id="auto-advance" type="checkbox">
+              <span><strong>Continue through the queue</strong><small>Start the next video after a 5-second countdown</small></span>
+            </label>
+            <button id="send" class="send" disabled>Send to BeanHouseTV</button>
+            <button id="pause" class="pause hidden" type="button">Pause delivery</button>
+            <button id="cancel" class="cancel hidden" type="button">Cancel delivery</button>
+            <button id="stop-auto" class="cancel hidden" type="button">Stop batch countdown</button>
+            <div id="progress-wrap" class="progress-wrap hidden" role="group" aria-labelledby="progress-label" data-state="idle">
+              <div class="progress-header"><span id="progress-label">Preparing the courier…</span><strong id="progress-value">0%</strong></div>
+              <div id="progress-track" class="progress" role="progressbar" aria-label="Video delivery progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress"></div></div>
+              <p class="progress-note">You can keep this window nearby while the courier works.</p>
+              <p id="transfer-announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="history-panel" aria-labelledby="history-heading">
+        <div class="history-heading">
+          <div><p class="eyebrow">LOCAL DELIVERY LOG</p><h3 id="history-heading">Recent journeys</h3></div>
+          <button id="clear-history" type="button">Clear history</button>
+        </div>
+        <p id="history-message" class="history-message" role="status" aria-live="polite"></p>
+        <p id="history-empty" class="history-empty">Completed, canceled, and failed deliveries will stay here on this browser.</p>
+        <ol id="history" class="history"></ol>
+      </section>
+
+      <section class="source-panel" aria-labelledby="source-heading">
+        <div class="source-heading">
+          <div><p class="eyebrow">DESKTOP LIBRARY</p><h3 id="source-heading">Shared folders</h3></div>
+          <button id="refresh-sources" type="button">Refresh</button>
+        </div>
+        <p class="source-intro">Choose which readable folders this computer offers to BeanHouseTV. Changes are saved immediately and do not restart the courier.</p>
+        <form id="source-form" class="source-form">
+          <label><span>Display name <small>optional</small></span><input id="source-name" name="name" maxlength="80" autocomplete="off" placeholder="Family movies"></label>
+          <label class="source-path-field"><span>Folder path</span><input id="source-path" name="path" required autocomplete="off" placeholder="/path/to/your/Videos"></label>
+          <div class="source-form-actions"><button id="validate-source" type="button">Check folder</button><button id="add-source" type="submit">Share folder</button></div>
+        </form>
+        <p id="source-message" class="source-message" role="status" aria-live="polite"></p>
+        <div id="source-list" class="source-list" role="list" aria-label="Shared folders"></div>
+        <p id="source-empty" class="source-empty hidden">No folders are shared. Add one above to make videos available in the TV library.</p>
+      </section>
+    </section>
+
+    <footer>
+      <span><strong>Private by design.</strong> Native Android and TV system deliveries continue in the background; keep this tab open for browser fallback delivery.</span>
+      <span class="footer-actions"><span id="diagnostic-health" class="footer-mark" title="Diagnostic collector status"><i aria-hidden="true"></i>Diagnostics starting…</span><button id="export-diagnostics" type="button">Save diagnostics</button></span>
+    </footer>
+  </main>
+  <dialog id="source-dialog" class="source-dialog" aria-labelledby="source-dialog-title" aria-describedby="source-dialog-description">
+    <form method="dialog">
+      <h3 id="source-dialog-title">Update shared folder</h3>
+      <p id="source-dialog-description"></p>
+      <label id="source-dialog-name-field"><span>Display name</span><input id="source-dialog-name" maxlength="80" autocomplete="off"></label>
+      <div class="source-dialog-actions"><button id="source-dialog-cancel" type="button" value="cancel">Cancel</button><button id="source-dialog-confirm" type="button" value="confirm">Continue</button></div>
+    </form>
+  </dialog>
+  <canvas id="thumbnail-canvas" class="probe-media" aria-hidden="true"></canvas>
+  <script src="structured-log.js"></script>
+  <script src="batch-policy.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

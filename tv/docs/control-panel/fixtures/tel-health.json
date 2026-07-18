@@ -1,0 +1,21 @@
+{
+  "name": "tel-health",
+  "direction": "tv->all-phones",
+  "frame": {
+    "type": "app-telemetry",
+    "channel": "health",
+    "seq": 30,
+    "ts": 1752686400123,
+    "data": {
+      "tvConnected": true,
+      "appVersion": "0.6.1",
+      "protocol": 1,
+      "avplayState": "PLAYING",
+      "uptimeMs": 918000
+    }
+  },
+  "expect": {
+    "apply": "health",
+    "cadence": "connect + every 10s"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "beanhouse-sender",
+  "version": "0.7.0",
+  "private": true,
+  "description": "Local-only signaling and sender UI for BeanHouseTV",
+  "scripts": { "start": "node server.js", "test": "node test/brand-env.test.js && node test/required-configuration.test.js && node test/structured-log.test.js && node test/batch-policy.test.js && node test/work-queue.test.js && node test/subtitle-format.test.js && node test/image-policy.test.js && node test/phone-source-route.test.js && node test/phone-catalog-reproducer.test.js && node test/image-video-prepare.test.js && node test/source-catalog-view.test.js && node test/media-compatibility.test.js && node test/audio-presets.test.js && node test/media-prepare.test.js && node test/media-prepare-recovery.test.js && node test/direct-resume-contract.js && node test/source-roots.test.js && node test/navigation-audit-contract.js && node test/app-control-routing.test.js && node test/discovery.test.js && node test/e2e-smoke.test.js && node test/integration.js", "test:browser": "node test/browser-ui.js", "audit:tv-navigation": "node tools/tv-navigation-audit.js" },
+  "engines": { "node": "22.x" },
+  "dependencies": { "ws": "^8.18.0" }
+}

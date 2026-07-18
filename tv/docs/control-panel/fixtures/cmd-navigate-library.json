@@ -1,0 +1,21 @@
+{
+  "name": "cmd-navigate-library",
+  "direction": "phone->tv",
+  "frame": {
+    "type": "app-command",
+    "cid": "phone-3f2a1c00-0007-4a1b-8c2d-000000000001-12",
+    "name": "navigate-to-screen",
+    "args": {
+      "route": "library"
+    },
+    "ts": 1752686400123
+  },
+  "expect": {
+    "maps": "render('library')",
+    "precondition": "not-playing",
+    "acks": [
+      "received",
+      "applied"
+    ]
+  }
+}

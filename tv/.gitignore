@@ -1,0 +1,15 @@
+.tv-artifacts/
+.tv-build-stage/
+.buildResult/
+*.wgt
+*.p12
+*.pfx
+*.pem
+*.key
+*.crt
+*.log
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example

@@ -1,0 +1,19 @@
+{
+  "name": "route-appcmd-from-tv-rejected",
+  "direction": "server-routing",
+  "senderRole": "tv",
+  "frame": {
+    "type": "app-command",
+    "cid": "phone-3f2a1c00-0007-4a1b-8c2d-000000000001-32",
+    "name": "dpad",
+    "args": {
+      "key": "up"
+    },
+    "ts": 1752686400123
+  },
+  "expect": {
+    "error": true,
+    "message": "Invalid app-command",
+    "note": "an app-command sent by the tv role is rejected"
+  }
+}

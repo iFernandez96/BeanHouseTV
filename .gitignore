@@ -1,0 +1,36 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+local.properties
+
+# Build and dependency output
+**/build/
+**/.gradle/
+**/node_modules/
+**/.tv-build-stage/
+**/.tv-artifacts/
+**/.buildResult/
+.local-release/
+
+# Runtime data and evidence
+**/diagnostics/
+**/logs/
+**/prepared/
+**/navigation-audits/
+**/backups/
+**/*.log
+**/.samsung-remote-token
+
+# Editor and operating-system state
+.idea/
+.vscode/
+*.swp
+.DS_Store
+

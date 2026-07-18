@@ -1,0 +1,24 @@
+{
+  "name": "tel-queue",
+  "direction": "tv->all-phones",
+  "frame": {
+    "type": "app-telemetry",
+    "channel": "queue",
+    "seq": 8,
+    "ts": 1752686400123,
+    "data": {
+      "length": 4,
+      "currentIndex": 1,
+      "current": {
+        "mediaKey": "m-1001",
+        "name": "Spirited Away.mkv"
+      },
+      "next": {
+        "name": "Ponyo.mkv"
+      }
+    }
+  },
+  "expect": {
+    "apply": "queue"
+  }
+}

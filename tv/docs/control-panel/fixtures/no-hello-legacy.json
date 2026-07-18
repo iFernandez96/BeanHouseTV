@@ -1,0 +1,13 @@
+{
+  "name": "no-hello-legacy",
+  "direction": "scenario",
+  "frame": {
+    "type": "peer-ready",
+    "role": "tv"
+  },
+  "expect": {
+    "appRemoteEnabled": false,
+    "reason": "no-hello",
+    "afterMs": 2000
+  }
+}

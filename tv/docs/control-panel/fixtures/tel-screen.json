@@ -1,0 +1,19 @@
+{
+  "name": "tel-screen",
+  "direction": "tv->all-phones",
+  "frame": {
+    "type": "app-telemetry",
+    "channel": "screen",
+    "seq": 120,
+    "ts": 1752686400123,
+    "data": {
+      "route": "library",
+      "modalOpen": false,
+      "title": "Library",
+      "focusControlId": "card-12"
+    }
+  },
+  "expect": {
+    "apply": "screen"
+  }
+}

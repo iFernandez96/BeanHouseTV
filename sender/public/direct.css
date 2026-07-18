@@ -1,0 +1,79 @@
+.badge.connecting i,
+.badge.waiting i,
+.badge.negotiating i {
+  background: var(--amber-bright);
+  animation: status-pulse 1.25s ease-in-out infinite;
+}
+
+.badge.negotiating {
+  border-color: rgba(229, 141, 62, .34);
+  color: #f6d7ad;
+  background: rgba(229, 141, 62, .08);
+}
+
+.card.busy {
+  border-color: rgba(207, 103, 47, .58);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .2), 0 0 0 2px rgba(207, 103, 47, .08);
+}
+
+.selection button:disabled { opacity: .45; }
+
+.cancel {
+  width: 100%;
+  min-height: 45px;
+  margin-top: 9px;
+  padding: 11px 15px;
+  border: 1px solid rgba(139, 62, 49, .22);
+  border-radius: 13px;
+  background: rgba(154, 68, 53, .09);
+  color: #8e3d33;
+  font-size: 12px;
+}
+
+.cancel:hover:not(:disabled) { background: rgba(154, 68, 53, .16); }
+.cancel:disabled { opacity: .58; }
+
+.progress-wrap[data-state="preparing"] .progress > div,
+.progress-wrap[data-state="verifying"] .progress > div,
+.progress-wrap[data-state="canceling"] .progress > div {
+  width: 35% !important;
+  animation: indeterminate 1.45s ease-in-out infinite;
+}
+
+.progress-wrap[data-state="paused"] .progress > div { background: #a68f7b; }
+.progress-wrap[data-state="stalled"] .progress > div { background: linear-gradient(90deg, #bd713f, #d8a157); }
+.progress-wrap[data-state="error"] .progress > div,
+.progress-wrap[data-state="canceled"] .progress > div { background: #b75245; }
+.progress-wrap[data-state="complete"] .progress > div { background: linear-gradient(90deg, #769564, var(--success)); }
+
+.progress-wrap[data-state="preparing"] #progress-label::before,
+.progress-wrap[data-state="verifying"] #progress-label::before,
+.progress-wrap[data-state="canceling"] #progress-label::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 7px;
+  border: 2px solid var(--calico);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin .78s linear infinite;
+  vertical-align: -1px;
+}
+
+@keyframes status-pulse {
+  0%, 100% { opacity: .45; box-shadow: 0 0 0 0 rgba(229, 141, 62, .22); }
+  50% { opacity: 1; box-shadow: 0 0 0 7px rgba(229, 141, 62, 0); }
+}
+
+@keyframes indeterminate {
+  0% { transform: translateX(-115%); }
+  52% { transform: translateX(95%); }
+  100% { transform: translateX(305%); }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .badge i, .progress > div, #progress-label::before { animation: none !important; }
+}

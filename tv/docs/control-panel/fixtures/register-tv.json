@@ -1,0 +1,12 @@
+{
+  "name": "register-tv",
+  "direction": "tv->server",
+  "frame": {
+    "type": "register",
+    "role": "tv",
+    "code": "DIRECT"
+  },
+  "expect": {
+    "reply": "registered"
+  }
+}

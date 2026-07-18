@@ -1,0 +1,28 @@
+{
+  "name": "tel-position-tick",
+  "direction": "tv->all-phones",
+  "frame": {
+    "type": "app-telemetry",
+    "channel": "now-playing",
+    "seq": 416,
+    "ts": 1752686400123,
+    "data": {
+      "state": "playing",
+      "item": {
+        "mediaKey": "m-1001",
+        "name": "Spirited Away.mkv",
+        "kind": "remote",
+        "thumbnail": "http://192.0.2.166:8790/thumbnail?doc=abc"
+      },
+      "positionMs": 749000,
+      "durationMs": 5400000,
+      "speed": 1,
+      "repeatMode": "off"
+    }
+  },
+  "expect": {
+    "apply": "nowPlaying",
+    "minSpacingMs": 900,
+    "note": "~1Hz position tick while playing; frames spaced >=900ms"
+  }
+}

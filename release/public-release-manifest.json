@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "beanhouse-0.7.0-public",
+  "version": "0.7.0",
+  "status": "sanitized-source-release",
+  "canonicalInputs": {
+    "android": {
+      "commit": "39a3476cac5527d667a018f5538ba2213c79140e",
+      "tree": "299c3db5253d812957d1147cfe0e2c2cb26e63f4",
+      "archiveSha256": "f8552571cc1d9cd1e122a2d5f93774a3de09261ef24af2a8ce5dfa374b1b9d5b"
+    },
+    "sender": {
+      "commit": "b831a9cbaaa454f0a901361fd65a61c1cddf7c6f",
+      "tree": "abed55562a8197ffdbf8c05b51ec17c7dd786487",
+      "archiveSha256": "6199849c6d3aefed20b644e100efd8ac230e71105d01e5fb45f762ae299c13e7"
+    },
+    "tv": {
+      "commit": "80657e587cf5287128c2595b432478ad0d812f9e",
+      "tree": "e19b47b8c06248e02ae9278f9146c0fd6c6caa6a",
+      "archiveSha256": "b4eb460e8378d225d9e8d6c463823c71082e0a0e2a8789044f59b2b867e2dbcd"
+    }
+  },
+  "sanitizedSources": {
+    "androidTree": "8ff9e00b235b71b524dfc333d7c3af43ebc3ed70",
+    "androidArchiveSha256": "167fad1c18881a84656bf3797b399c23457e85947549b6d6961039319c7548d5",
+    "senderTree": "bbadbce7921068dacb7ed267342422d24a97c8cc",
+    "tvTree": "9dd3d80791fff80769ae2c2b152dbaafd6a6c13e",
+    "tvArchiveSha256": "ab6cc34237a0b290d64846fa285841c0c324c09e26b1dea990289bbde373e351",
+    "provenanceManifestSha256": "bfe0f06eb904b851fc9c531aa1aa1a37e1b074ead4e54d18ce1cbc35b40c5149"
+  },
+  "candidates": {
+    "android": {
+      "file": "BeanHouseSender-0.7.0-public-local.apk",
+      "size": 398788,
+      "sha256": "a5592959c1361345f58172698f2bc7bcb05293e0c37b737698bbeb9aa969acc1"
+    },
+    "senderSource": {
+      "file": "BeanHouseSenderServer-0.7.0-public-source.tar.gz",
+      "size": 294529,
+      "sha256": "10d3f24768d4587a87b7c2ae49efad1b2f101f940a5bd629e22ea7cf22ec92d7"
+    },
+    "senderRuntime": {
+      "file": "BeanHouseSenderServer-0.7.0-public-runtime.tar.gz",
+      "size": 329772,
+      "sha256": "658c24ccf4271eb4c2fb7ffb084ae28b29df422311ee8170490bd42fb6e4b501"
+    },
+    "tv": {
+      "file": "BeanHouseTV-0.7.0-public-local.wgt",
+      "size": 2706480,
+      "sha256": "97f079255aa6a4e4dbf6838cd1688d03cc0b8c73da4b5c2f7ac32739395c9d93"
+    }
+  },
+  "verification": {
+    "node": "22.22.0",
+    "senderPrograms": 22,
+    "senderBrowserSuites": 1,
+    "androidHostPrograms": 113,
+    "tvTestFiles": 70,
+    "orchestratorTests": 11,
+    "androidReproducibleBuilds": 2,
+    "tvReproducibleBuilds": 2,
+    "senderSourceReproducibleBuilds": 2,
+    "senderRuntimeReproducibleBuilds": 2,
+    "sourceDateEpoch": 1784406490,
+    "signingScope": "signed hashes reproduce only with the same owner-held signing environment"
+  },
+  "sanitation": {
+    "workingTreeFindings": 0,
+    "indexFindings": 0,
+    "reachableHistoryFindings": 0,
+    "publishedComponentFiles": 626,
+    "canonicalExcludedFiles": 49
+  },
+  "physicalChecklist": [
+    "verify-component-identity-and-versions",
+    "verify-controller-same-clock-route-to-terminal-ack-latency",
+    "verify-phone-camera-source-availability",
+    "verify-catalog-cold-and-warm-timing",
+    "verify-instant-1080-photo-preview",
+    "verify-seamless-no-black-uhd-photo-handoff",
+    "verify-uhd-cache-reuse-invalidation-and-range-streaming",
+    "verify-navigation-cancellation-and-sliding-window-cleanup",
+    "verify-back-photo-video-and-avplay-transitions",
+    "verify-controls-play-all-shuffle-next-and-dpad",
+    "verify-thumbnails-filtering-sorting-and-large-library-pagination",
+    "verify-telemetry-correlation-and-failure-classification",
+    "verify-memory-jank-swap-and-exit-cleanup",
+    "verify-owner-held-rollback-restores-every-changed-component"
+  ]
+}

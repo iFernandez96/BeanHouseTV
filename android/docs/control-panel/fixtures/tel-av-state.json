@@ -1,0 +1,28 @@
+{
+  "name": "tel-av-state",
+  "direction": "tv->all-phones",
+  "frame": {
+    "type": "app-telemetry",
+    "channel": "av-state",
+    "seq": 40,
+    "ts": 1752686400123,
+    "data": {
+      "audio": {
+        "index": 1,
+        "lang": "eng",
+        "label": "English 5.1"
+      },
+      "subtitle": {
+        "mode": "external",
+        "index": 0,
+        "lang": "eng",
+        "delayMs": 0,
+        "sizePct": null
+      }
+    }
+  },
+  "expect": {
+    "apply": "avState",
+    "sizePctNull": true
+  }
+}

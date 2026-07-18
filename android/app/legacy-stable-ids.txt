@@ -1,0 +1,2 @@
+com.beanhouse.sender:drawable/icon = 0x7f020001
+com.beanhouse.sender:style/AppTheme = 0x7f030000
