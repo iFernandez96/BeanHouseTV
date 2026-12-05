@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>BeanHouse HDMI __HDMI_NUMBER__</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #14100D; color: #F4EDE4; font: 500 34px sans-serif; }
+  #n { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 22px 40px;
+       border-radius: 999px; background: rgba(42, 34, 28, .95); }
+</style>
+</head>
+<body>
+<div id="n">Switching to HDMI __HDMI_NUMBER__…</div>
+<script>
+/* Opened by the BeanHouse phone app (REST launch). 2018+ Samsung TVs ignore KEY_HDMI1-4 over the
+   network, so this app switches with the TVWindow API, hands the picture to Samsung's TV viewer,
+   then exits. Shows a status line for each outcome so the result can be reported. */
+(function () {
+  var N = __HDMI_NUMBER__;
+  var note = function (t) { document.getElementById('n').textContent = t; };
+  var exitApp = function (delay) {
+    setTimeout(function () { try { tizen.application.getCurrentApplication().exit(); } catch (e) {} }, delay);
+  };
+  var find = function (list) {
+    for (var i = 0; list && i < list.length; i++) {
+      if (String(list[i].type).toUpperCase() === 'HDMI' && Number(list[i].number) === N) return list[i];
+    }
+    return null;
+  };
+  var exitNow = function () { try { tizen.application.getCurrentApplication().exit(); } catch (e) {} };
+  var run = function () {
+  try {
+    tizen.systeminfo.getPropertyValue('VIDEOSOURCE', function (v) {
+      var source = find(v.connected) || find(v.disconnected);
+      if (!source) { note('HDMI ' + N + ' not found'); exitApp(4000); return; }
+      tizen.tvwindow.setSource(source, function () {
+        note('Switched to HDMI ' + N);
+        try {
+          tizen.application.launch('org.tizen.tv-viewer', function () { exitNow(); }, function (e) {
+            note('HDMI ' + N + ' (viewer: ' + (e && e.name) + ')');
+            tizen.tvwindow.show(function () {}, function (e2) { note('Show failed: ' + (e2 && e2.name)); },
+              ['0px', '0px', '1920px', '1080px'], 'MAIN');
+          });
+        } catch (e) { note('Viewer error: ' + e.message); }
+      }, function (e) { note('Switch failed: ' + (e && e.name)); exitApp(5000); }, 'MAIN');
+    }, function (e) { note('Inputs unavailable: ' + (e && e.name)); exitApp(5000); });
+  } catch (e) { note('Error: ' + e.message); exitApp(5000); }
+  };
+  run();
+  /* If the TV resumes this app instead of starting it fresh, switch again. */
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) { note('Switching to HDMI ' + N + '\u2026'); run(); }
+  });
+})();
+</script>
+</body>
+</html>
