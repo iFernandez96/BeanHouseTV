@@ -13,7 +13,7 @@ test('source details consume the authoritative compatibility envelope', () => {
   assert.match(source, /remux_needed:'Quick fix available'/);
   assert.match(source, /conversion_needed:'Conversion recommended'/);
   assert.match(source, /unsupported:'Cannot play'/);
-  assert.match(source, /unknown:'Not verified'/);
+  assert.match(source, /unknown:'Not checked'/);
   assert.doesNotMatch(source, /Likely compatible/);
 });
 

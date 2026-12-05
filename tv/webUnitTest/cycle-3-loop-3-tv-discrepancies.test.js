@@ -60,7 +60,7 @@ for (const contract of [
   'delete directPartialDeletes[id]',
   "button.textContent='Deleting…'",
   "logEvent('ERROR','transfer','direct_partial_delete_failed'",
-  "showToast('Saved checkpoint deleted.','success')",
+  "showToast('Partly received video deleted.','success')",
   'var beginFileBase=beginFile',
   'Number(meta&&meta.protocolVersion)===2&&directPartialDeletes[id]',
   "message:'The saved checkpoint is being deleted. Retry after cleanup finishes.'"

@@ -14,8 +14,8 @@ test('TV loads and applies the source page view helper',()=>{
 });
 
 test('source controls and catalog requests apply view choices before pagination',()=>{
-  assert.match(app,/Search, filter, and sort span the complete source folder/);
-  assert.match(app,/applied before pagination across the complete folder/);
+  assert.match(app,/<p>Applies to the whole folder\.<\/p>/);
+  assert.doesNotMatch(app,/before pagination|span the complete source folder/,'pagination is an implementation detail, not viewer copy');
   assert.match(app,/Filter source/);
   assert.match(app,/Sort source/);
   assert.match(app,/source_view_changed/);

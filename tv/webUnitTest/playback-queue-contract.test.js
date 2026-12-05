@@ -23,7 +23,7 @@ assert(!source.includes("var complete=remoteSourceId!==null&&!remoteOffset&&!rem
 assert(source.includes('function collectRemoteSourceQueue(shuffle,button)'));
 assert(source.includes("viewPart='&media=videos"), 'Play all must request the complete video-only source view');
 assert(source.includes('maxItems=500'), 'Play all collection must respect the persisted queue bound');
-assert(source.includes("Playing the first 500 videos; queue limit reached."), 'a capped Play all request must be explicit to the viewer');
+assert(source.includes("Playing the first 500 videos. Up Next holds 500 at most."), 'a capped Play all request must be explicit to the viewer');
 assert(source.includes('requested_total:total,collected:videos.length,truncated:!!summary.truncated'), 'completion telemetry must distinguish requested and collected videos');
 assert(source.includes("source_context_load_completed"));
 assert(source.includes("source_context_load_failed"));
