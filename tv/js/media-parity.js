@@ -166,19 +166,31 @@
   // base dialog is Back + Retry (focus Retry), but Retry just re-hits the same
   // wall. When the failed item is a remote source we can offer a fresh prepare;
   // a video that was ALREADY prepared and still failed re-prepares from scratch
-  // ('again', retry=true) instead of dead-ending. Focus goes to the useful
-  // action (prepare) rather than Retry whenever a prepare path exists.
-  function playbackRecoveryPlan(failedItem){
+  // ('again', retry=true) instead of dead-ending.
+  //
+  // Default focus follows the failure type (classifyPlaybackFailure's reason),
+  // because one OK press on "Prepare" starts a conversion that takes minutes:
+  //   - 'codec': the TV cannot decode the file. Retry would hit the same wall,
+  //     so focus Prepare ("Prepare again" when the prepared copy itself will
+  //     not decode and has to be converted again).
+  //   - 'prepare' (the player rejected the file while opening it): focus
+  //     Prepare only when it was never prepared; a copy already made for this
+  //     TV that fails to open points at the link, not the format.
+  //   - dropped connection / stall / timeout / missing source / unknown:
+  //     transient, so focus Retry. Prepare stays available but is not default.
+  function playbackRecoveryPlan(failedItem,reason){
     var item=failedItem||{};
     var remote=!!item.remoteUrl;
     var canPrepare=remote&&!!item.sourceId&&!!item.sourcePath;
     var alreadyPrepared=!!item.preparationKey;
+    var kind=String(reason||'');
+    var needsConversion=kind==='codec'||(kind==='prepare'&&!alreadyPrepared);
     return{
       remote:remote,
       prepare:canPrepare?(alreadyPrepared?'again':'first'):null,
       prepareLabel:canPrepare?(alreadyPrepared?'Prepare again':'Prepare for TV'):null,
       prepareRetry:canPrepare&&alreadyPrepared,
-      focus:canPrepare?'prepare':'retry'
+      focus:canPrepare&&needsConversion?'prepare':'retry'
     };
   }
 

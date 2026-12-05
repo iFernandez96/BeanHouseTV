@@ -40,13 +40,13 @@ test('content-validated SRT metadata accepts a standalone filename', () => {
   assert.equal(parity.validatedSrtLabel('The Handmaiden.mp4', 'captions.vtt'), null);
 });
 
-test('playback failure recovery plan offers prepare and focuses it, and re-prepares an already-prepared failure (C1)', () => {
-  // Never-prepared remote source: offer a first prepare and focus it (not Retry).
-  assert.deepEqual(parity.playbackRecoveryPlan({ remoteUrl: 'http://x/y', sourceId: 's', sourcePath: 'a.mkv' }), {
+test('playback failure recovery plan offers prepare, and re-prepares an already-prepared failure (C1)', () => {
+  // Never-prepared remote source the TV cannot decode: offer a first prepare and focus it (not Retry).
+  assert.deepEqual(parity.playbackRecoveryPlan({ remoteUrl: 'http://x/y', sourceId: 's', sourcePath: 'a.mkv' }, 'codec'), {
     remote: true, prepare: 'first', prepareLabel: 'Prepare for TV', prepareRetry: false, focus: 'prepare'
   });
-  // Already-prepared but still failing: re-prepare from scratch instead of dead-ending on Retry.
-  assert.deepEqual(parity.playbackRecoveryPlan({ remoteUrl: 'http://x/y', sourceId: 's', sourcePath: 'a.mkv', preparationKey: 'prep-v1:x' }), {
+  // Already-prepared copy that will not decode: it needs converting again, so focus "Prepare again".
+  assert.deepEqual(parity.playbackRecoveryPlan({ remoteUrl: 'http://x/y', sourceId: 's', sourcePath: 'a.mkv', preparationKey: 'prep-v1:x' }, 'codec'), {
     remote: true, prepare: 'again', prepareLabel: 'Prepare again', prepareRetry: true, focus: 'prepare'
   });
   // Remote but no source/path (e.g. a direct URL): no prepare path, keep Retry focus.
@@ -60,4 +60,26 @@ test('playback failure recovery plan offers prepare and focuses it, and re-prepa
   assert.deepEqual(parity.playbackRecoveryPlan(null), {
     remote: false, prepare: null, prepareLabel: null, prepareRetry: false, focus: 'retry'
   });
+});
+
+test('failure dialog default follows the failure type: transient -> Retry, needs converting -> Prepare', () => {
+  const fresh = { remoteUrl: 'http://x/y', sourceId: 's', sourcePath: 'a.mkv' };
+  const prepared = { remoteUrl: 'http://x/y', sourceId: 's', sourcePath: 'a.mkv', preparationKey: 'prep-v1:x' };
+  // Dropped connection, stalls, timeouts, missing source, unknown: one OK press must retry, not start a conversion.
+  ['network', 'playback_stall', 'buffer_timeout', 'prepare_timeout', 'source', 'player', '', undefined].forEach(reason => {
+    assert.equal(parity.playbackRecoveryPlan(fresh, reason).focus, 'retry', 'fresh ' + reason);
+    assert.equal(parity.playbackRecoveryPlan(prepared, reason).focus, 'retry', 'prepared ' + reason);
+    // Prepare stays on offer either way; only the default changes.
+    assert.equal(parity.playbackRecoveryPlan(fresh, reason).prepare, 'first');
+    assert.equal(parity.playbackRecoveryPlan(prepared, reason).prepareLabel, 'Prepare again');
+  });
+  // The TV cannot decode the file: converting (again) is the fix.
+  assert.equal(parity.playbackRecoveryPlan(fresh, 'codec').focus, 'prepare');
+  assert.equal(parity.playbackRecoveryPlan(prepared, 'codec').focus, 'prepare');
+  // The player rejected the file while opening it: convert a never-prepared file,
+  // but a copy already made for this TV points at the link, so Retry.
+  assert.equal(parity.playbackRecoveryPlan(fresh, 'prepare').focus, 'prepare');
+  assert.equal(parity.playbackRecoveryPlan(prepared, 'prepare').focus, 'retry');
+  // No prepare path: always Retry.
+  assert.equal(parity.playbackRecoveryPlan({ remoteUrl: 'http://x/y' }, 'codec').focus, 'retry');
 });
