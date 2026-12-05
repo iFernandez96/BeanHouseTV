@@ -507,3 +507,14 @@ body.photo-uhd-present{background:transparent!important}
 body.photo-uhd-present>.sidebar,body.photo-uhd-present>.shell{opacity:0!important;pointer-events:none!important}
 body.photo-uhd-present #photo-viewer{background:transparent}
 body.photo-uhd-present #photo-viewer .photo-layer{opacity:0!important}
+
+/* Ten-foot focus: every selectable control shares one visible focus pattern. */
+.storage-cleanup-list{padding:9px}
+.storage-cleanup-row{border:2px solid rgba(255,229,190,.09);border-radius:16px;background:#2b1e19;color:#fff8e9}
+.storage-cleanup-row small{color:#bda995}
+.storage-check{border-color:#8e7968;color:#24130c}
+.storage-cleanup-row[aria-checked="true"]{border-color:#e67b47;background:#483027}
+.storage-cleanup-row[aria-checked="true"] .storage-check{border-color:#e67b47;background:#e67b47;color:#24130c}
+.storage-cleanup-row:focus{outline:3px solid #fff1d3;outline-offset:2px;box-shadow:0 0 0 6px rgba(230,123,71,.3)}
+.storage-cleanup-summary{background:#2b1e19;color:#f9ead4}
+.storage-cleanup-summary span{color:#bda995}

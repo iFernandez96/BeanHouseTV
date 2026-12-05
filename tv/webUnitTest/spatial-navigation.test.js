@@ -130,3 +130,47 @@ test('source queue actions stay in the D-pad flow above search, cards, and pager
   assert.equal(navigation.select(items,items[9],'down',grouped).name,'previous','an incomplete final row still reaches pagination');
   assert.equal(navigation.select(items,items[10],'up',grouped).name,'last-card');
 });
+
+// Ten-foot UX: a control outside the numbered groups (empty-state "Retry",
+// "Clear filters", the indexing "Stop") must be reachable with Up/Down.
+function grouped(name,groupId,x,y,width=100,height=50){return{...item(name,'content',x,y,width,height),group:groupId};}
+const groupedOptions={...options,group:value=>value.group===undefined?null:value.group};
+
+test('Down from the last numbered group reaches an ungrouped control below it',()=>{
+  const items=[grouped('next-up',10,1500,150,180,44),grouped('retry',undefined,800,620,160,60),grouped('sources',undefined,980,620,160,60)];
+  const result=navigation.decide(items,items[0],'down',groupedOptions);
+  assert.equal(result.item.name,'sources');
+  assert.equal(result.strategy,'ungrouped-row');
+  assert.equal(navigation.select(items,items[1],'up',groupedOptions).name,'next-up');
+  assert.equal(navigation.select(items,items[1],'right',groupedOptions).name,'sources');
+});
+
+test('Library "No matches": Down from Play all reaches Clear filters and Up returns',()=>{
+  const items=[grouped('search',10,1300,150,120,44),grouped('play-all',20,1200,210,210,60),grouped('shuffle',20,1420,210,140,44),grouped('clear-filters',undefined,850,560,200,60)];
+  assert.equal(navigation.select(items,items[1],'down',groupedOptions).name,'clear-filters');
+  assert.equal(navigation.select(items,items[3],'up',groupedOptions).name,'play-all');
+});
+
+test('an ungrouped notice between two groups is not skipped in either direction',()=>{
+  const items=[grouped('play-all',20,1200,210,210,60),grouped('stop',undefined,1500,300,120,44),grouped('card-a',30,400,380,330,270),grouped('card-b',30,1450,380,330,270),grouped('card-c',30,400,670,330,270)];
+  assert.equal(navigation.select(items,items[0],'down',groupedOptions).name,'stop');
+  assert.equal(navigation.select(items,items[1],'down',groupedOptions).name,'card-b');
+  assert.equal(navigation.select(items,items[3],'up',groupedOptions).name,'stop');
+  assert.equal(navigation.select(items,items[1],'up',groupedOptions).name,'play-all');
+  assert.equal(navigation.select(items,items[2],'down',groupedOptions).name,'card-c','movement inside a group is unchanged');
+});
+
+test('an empty folder: Down from the grid reaches the ungrouped Back button',()=>{
+  const items=[grouped('play-all',10,1200,150,210,60),grouped('up-card',30,400,300,330,200),grouped('back',undefined,880,700,140,60),grouped('pager-next',40,1500,900,120,44)];
+  assert.equal(navigation.select(items,items[1],'down',groupedOptions).name,'back');
+  assert.equal(navigation.select(items,items[2],'down',groupedOptions).name,'pager-next');
+  assert.equal(navigation.select(items,items[3],'up',groupedOptions).name,'back');
+});
+
+test('numbered groups still step in order when no ungrouped control is nearer',()=>{
+  const items=[grouped('search',10,1300,150,120,44),grouped('play-all',20,1200,210,210,60),grouped('card',30,400,300,330,270),grouped('far-below',undefined,400,900,120,44)];
+  const result=navigation.decide(items,items[1],'down',groupedOptions);
+  assert.equal(result.item.name,'card');
+  assert.equal(result.strategy,'adjacent-group');
+  assert.equal(navigation.select(items,items[2],'down',groupedOptions).name,'far-below');
+});

@@ -77,11 +77,19 @@
     var nextRow=position.rowIndex+(direction==='down'?1:-1);
     if(nextRow>=0&&nextRow<rows.length){targetRow=rows[nextRow];target=closestInRow(targetRow,position.entry.rect);return{item:target&&target.item||null,strategy:'adjacent-row',fromRow:position.rowIndex,toRow:nextRow};}
     if(currentGroup!==null&&currentGroup!==undefined){
+      // Controls that belong to no numbered group (an empty-state "Retry", an
+      // indexing "Stop") still sit between or after the groups on screen. They
+      // must stay reachable: the nearest such row in the pressed direction wins
+      // whenever it is closer than the edge row of the adjacent numbered group.
+      var currentRect=position.entry.rect,loose=items.filter(function(item){var value=group(item),middle;if(region(item)!==currentRegion||value!==null&&value!==undefined)return false;middle=center(rect(item),'y');return direction==='down'?middle>currentRect.bottom:middle<currentRect.top;}),looseRows=visualRows(loose,rect),looseRow=looseRows.length?(direction==='down'?looseRows[0]:looseRows[looseRows.length-1]):null;
       var groups=[],seen={};
       items.forEach(function(item){var value=group(item),key=typeof value+':'+String(value);if(region(item)!==currentRegion||value===null||value===undefined||seen[key])return;seen[key]=true;groups.push(value);});
       groups.sort(function(a,b){return Number(a)-Number(b)||String(a).localeCompare(String(b));});
       var groupIndex=groups.indexOf(currentGroup),nextGroupIndex=groupIndex+(direction==='down'?1:-1),nextGroup=nextGroupIndex>=0&&nextGroupIndex<groups.length?groups[nextGroupIndex]:null;
-      if(nextGroup!==null){var groupRows=visualRows(items.filter(function(item){return region(item)===currentRegion&&group(item)===nextGroup;}),rect),edgeRow=direction==='down'?groupRows[0]:groupRows[groupRows.length-1];target=edgeRow&&closestInRow(edgeRow,position.entry.rect);return{item:target&&target.item||null,strategy:'adjacent-group',fromRow:position.rowIndex,toRow:direction==='down'?0:Math.max(0,groupRows.length-1)};}
+      if(nextGroup!==null){var groupRows=visualRows(items.filter(function(item){return region(item)===currentRegion&&group(item)===nextGroup;}),rect),edgeRow=direction==='down'?groupRows[0]:groupRows[groupRows.length-1];
+        if(looseRow&&(!edgeRow||(direction==='down'?looseRow.center<edgeRow.center:looseRow.center>edgeRow.center))){target=closestInRow(looseRow,currentRect);return{item:target&&target.item||null,strategy:'ungrouped-row',fromRow:position.rowIndex,toRow:-1};}
+        target=edgeRow&&closestInRow(edgeRow,position.entry.rect);return{item:target&&target.item||null,strategy:'adjacent-group',fromRow:position.rowIndex,toRow:direction==='down'?0:Math.max(0,groupRows.length-1)};}
+      if(looseRow){target=closestInRow(looseRow,currentRect);return{item:target&&target.item||null,strategy:'ungrouped-row',fromRow:position.rowIndex,toRow:-1};}
     }
     return{item:null,strategy:'region-edge',fromRow:position.rowIndex,toRow:position.rowIndex};
   }

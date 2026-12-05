@@ -21,9 +21,10 @@ test('page entry prioritizes usable primary controls',()=>{
   assert(app.includes("[data-device-source]:not([disabled]),[data-action=\"refresh-devices\"]:not([disabled])"));
   assert(app.includes("[data-queue-control$=\":play\"]:not([disabled]),[data-queue-control$=\":replay\"]:not([disabled])"));
   assert(app.includes("[data-transfer=\"resume\"]:not([disabled]),[data-transfer=\"retry\"]:not([disabled]),[data-transfer=\"pause\"]:not([disabled])"));
-  assert(app.includes("route==='queue'){first="));
-  assert(app.includes("route==='transfers'){first="));
-  assert(app.includes("button:not([disabled]),input:not([disabled])"));
+  assert(app.includes("route==='queue')first="));
+  assert(app.includes("route==='transfers')first="));
+  assert(app.includes("button:not([disabled]):not(.danger),input:not([disabled])"));
+  assert(app.includes("document.querySelector('.nav-item.active:not([disabled])');if(first)first.focus();"));
 });
 
 test('remote repeat bursts and audit state are bounded',()=>{
