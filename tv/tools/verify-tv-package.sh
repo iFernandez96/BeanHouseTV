@@ -90,4 +90,4 @@ fi
 
 identity_note='valid signing certificate structure'
 [ -n "$expected_author_fingerprint" ] && [ -n "$expected_distributor_fingerprint" ] && identity_note='expected local signing certificates'
-printf 'Verified %s (%s files, %s bytes, %s)\n' "$wgt" "$(wc -l <<<"$listing")" "$(stat -c %s "$wgt")" "$identity_note"
+printf 'Verified %s (%s files, %s bytes, %s)\n' "$wgt" "$(wc -l <<<"$listing")" "$(wc -c <"$wgt" | tr -d '[:space:]')" "$identity_note"

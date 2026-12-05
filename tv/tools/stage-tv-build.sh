@@ -25,7 +25,9 @@ cp "$root/config.xml" "$root/icon.png" "$root/index.html" "$stage/"
 cp -R "$root/css" "$root/js" "$root/assets" "$stage/"
 rm -f "$stage/assets/beanhouse-cats-master.png"
 
-if find "$stage" -mindepth 1 -type f -printf '%P\n' | grep -Eq '(^|/)\.[^/]+(/|$)|(^|/)(build|dist|docs|node_modules|tests|tmp|tools|visual|webUnitTest)/|(^|/)\.buildResult/|master\.png$|\.wgt$'; then
+# Portable form of GNU `find -printf '%P\n'` (BSD find has no -printf; its error
+# would make this guard pass silently).
+if (cd "$stage" && find . -mindepth 1 -type f -print | sed 's|^\./||') | grep -Eq '(^|/)\.[^/]+(/|$)|(^|/)(build|dist|docs|node_modules|tests|tmp|tools|visual|webUnitTest)/|(^|/)\.buildResult/|master\.png$|\.wgt$'; then
   echo 'Staging contains a prohibited development artifact.' >&2
   exit 1
 fi

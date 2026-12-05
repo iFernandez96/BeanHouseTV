@@ -99,7 +99,7 @@ built="$(find "$stage/.buildResult" -maxdepth 1 -name '*.wgt' | head -n 1)"
 find "$stage/.buildResult" -depth -exec touch -h -d "@$source_date_epoch" {} +
 deterministic_wgt="$stage/BeanHouseTV-reproducible.wgt"
 rm -f "$deterministic_wgt"
-(cd "$stage/.buildResult" && find . -type f ! -name '*.wgt' ! -name '.manifest.tmp' -printf '%P\n' \
+(cd "$stage/.buildResult" && find . -type f ! -name '*.wgt' ! -name '.manifest.tmp' -print | sed 's|^\./||' \
   | sort | zip -X -q "$deterministic_wgt" -@)
 [ -s "$deterministic_wgt" ] || { echo "Deterministic WGT repack produced no artifact." >&2; exit 1; }
 mv "$deterministic_wgt" "$built"
@@ -130,8 +130,8 @@ fi
 authorization_file="${TV_AUTHORIZATION_FILE:-}"
 [ "${BEANHOUSE_PUBLIC_ORCHESTRATOR:-0}" = "1" ] || { echo "Refusing direct installation: invoke through the public release orchestrator." >&2; exit 3; }
 [ -n "$authorization_file" ] && [ -f "$authorization_file" ] || { echo "TV_AUTHORIZATION_FILE is required for installation." >&2; exit 3; }
-[ "$(stat -c %u "$authorization_file")" = "$(id -u)" ] || { echo "Authorization file is not owned by the current user." >&2; exit 3; }
-mode_bits="$(stat -c %a "$authorization_file")"
+[ "$(stat -c %u "$authorization_file" 2>/dev/null || stat -f %u "$authorization_file")" = "$(id -u)" ] || { echo "Authorization file is not owned by the current user." >&2; exit 3; }
+mode_bits="$(stat -c %a "$authorization_file" 2>/dev/null || stat -f %Lp "$authorization_file")"
 case "$mode_bits" in 400|600) ;; *) echo "Authorization file permissions must be 0400 or 0600." >&2; exit 3 ;; esac
 node - "$authorization_file" "$sha" <<'NODE' || exit 3
 const fs = require('fs');
