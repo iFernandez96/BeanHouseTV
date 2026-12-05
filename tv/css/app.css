@@ -426,6 +426,10 @@ nav{gap:7px}.nav-item{height:61px;padding:0 15px;border-radius:17px;color:#b8a59
 .brand img{object-fit:cover}
 .receiver-pill.offline{border-color:rgba(211,102,81,.46);background:rgba(99,43,34,.28);color:#ffd4c8}
 .receiver-pill.offline span{background:#d66f58;box-shadow:0 0 14px rgba(214,111,88,.72)}
+/* Green is reserved for "Online". Waiting and not-set-up are amber. */
+.receiver-pill.waiting,.receiver-pill.setup{border-color:rgba(239,195,109,.42);background:rgba(110,82,34,.28);color:#f6e2b6}
+.receiver-pill.waiting span{background:#efc36d;box-shadow:0 0 14px rgba(239,195,109,.6)}
+.receiver-pill.setup span{background:transparent;border:2px solid #efc36d;box-shadow:none}
 .panel-clean{padding-top:24px}
 .panel-clean>.library-grid{margin-top:0}
 .panel-wide{grid-column:1/-1}
@@ -482,8 +486,8 @@ nav{gap:7px}.nav-item{height:61px;padding:0 15px;border-radius:17px;color:#b8a59
 .library-grid,.library-toolbar{position:relative;z-index:4}
 .transfer-idle{position:relative;overflow:hidden}
 .transfer-mushu-parcel{right:24px;bottom:16px;width:270px;height:190px}
-.transfer-idle>.empty-art,.transfer-idle>h3{transition:opacity .5s ease}
-.transfer-idle.route-ambient-showing>.empty-art,.transfer-idle.route-ambient-showing>h3{opacity:0}
+.transfer-idle>.empty-art,.transfer-idle>h3,.transfer-idle>p{transition:opacity .5s ease}
+.transfer-idle.route-ambient-showing>.empty-art,.transfer-idle.route-ambient-showing>h3,.transfer-idle.route-ambient-showing>p{opacity:0}
 @media (prefers-reduced-motion:reduce){.ambient-scene{transition:none}.ambient-scene:not(.home-sleepers),.route-ambient{display:none!important}.home-sleepers{opacity:1;visibility:visible}}
 
 /* Subtitle cue overlay: app-drawn (AVPlay delivers cue text, it never renders it). */

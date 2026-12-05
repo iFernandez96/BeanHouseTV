@@ -34,7 +34,8 @@ function harness(state,present){
 const anyButton='button:not([disabled]):not(.danger)';
 
 test('a failed Sources page opens on Retry, not on the toolbar above it',()=>{
-  assert.deepEqual(harness({route:'sources',sourceError:'offline'},{'[data-action="retry-source"]:not([disabled])':'retry',[anyButton]:'next-up'}),['retry']);
+  assert.deepEqual(harness({route:'sources',sourceError:'offline'},{'.empty [data-action="retry-source"]:not([disabled])':'retry',[anyButton]:'next-up'}),['retry']);
+  assert.deepEqual(harness({route:'sources',sourceError:'not connected'},{'.empty button:not([disabled])':'set-up-connection',[anyButton]:'next-up'}),['set-up-connection']);
 });
 
 test('Up Next and Transfers keep a focused control when nothing is playable',()=>{

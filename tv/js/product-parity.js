@@ -55,5 +55,27 @@
     return{label:label,detail:detail,requiredMbps:required,headroom:headroom};
   }
 
-  return{normalizeRemoteRecent:normalizeRemoteRecent,normalizeRemoteRecents:normalizeRemoteRecents,rememberRemoteRecent:rememberRemoteRecent,summarizeSelection:summarizeSelection,networkAssessment:networkAssessment};
+  // Header status pill: what the viewer is told about the link to House
+  // Courier, and the dot colour that goes with it. The pill must never claim
+  // progress it is not making: with no connection details saved there is
+  // nothing to connect to ("Not set up"), and "Connecting…" is a waiting state
+  // (amber), not a healthy one (green is reserved for "Online").
+  function receiverPillState(rawStatus,configured){
+    var raw=String(rawStatus||'');
+    if(!configured)return{display:'Not set up',tone:'setup'};
+    if(/offline/i.test(raw))return{display:'Offline',tone:'offline'};
+    if(/ready|found|connected/i.test(raw))return{display:'Online',tone:'online'};
+    return{display:'Connecting…',tone:'waiting'};
+  }
+  // Viewer-facing reason a source list could not be loaded. Browser fetch
+  // exceptions ("Failed to fetch", timeouts) are developer text and stay in the
+  // log; the screen gets one plain sentence.
+  function sourceFailureMessage(error,fallback){
+    var name=String(error&&error.name||''),message=String(error&&error.message||'');
+    if(!message)return fallback||'Could not load sources';
+    if(name==='TypeError'||name==='AbortError'||name==='RequestTimeoutError'||/failed to fetch|load failed|networkerror|timed out/i.test(message))return'Can’t reach House Courier';
+    return message;
+  }
+
+  return{receiverPillState:receiverPillState,sourceFailureMessage:sourceFailureMessage,normalizeRemoteRecent:normalizeRemoteRecent,normalizeRemoteRecents:normalizeRemoteRecents,rememberRemoteRecent:rememberRemoteRecent,summarizeSelection:summarizeSelection,networkAssessment:networkAssessment};
 });
