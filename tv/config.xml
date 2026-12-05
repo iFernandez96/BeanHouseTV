@@ -17,7 +17,6 @@
 	<content src="index.html"/>
 	<feature name="http://tizen.org/feature/screen.size.normal.1080.1920"/>
 	<tizen:profile name="tv"/>
-	<tizen:metadata key="http://samsung.com/tv/metadata/prelaunch.support" value="true"/>
 	<tizen:metadata key="http://tizen.org/metadata/app_ui_type/base_screen_resolution" value="extensive"/>
 	<tizen:setting background-support="disable" context-menu="disable" encryption="disable" hwkey-event="enable" install-location="auto" screen-orientation="landscape"/>
 </widget>
