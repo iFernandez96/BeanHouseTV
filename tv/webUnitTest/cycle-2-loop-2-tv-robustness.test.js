@@ -15,7 +15,7 @@ for (const contract of [
   'logQueueWasArray=Array.isArray(logQueue)',
   'function safeStoreJson(key,value,quiet)',
   "showToast('TV app storage is full. This change may not survive a restart.'",
-  "safeStoreJson('beanhouse:library',library)",
+  "safeStoreJson('beanhouse:library',library.map(persistableMedia))",
   "safeStoreJson('beanhouse:playback-queue',playbackQueue)",
   "safeStoreJson('beanhouse:transfer-queue',transferQueue)",
   "safeStoreJson('beanhouse:direct-partials',directPartials)"
