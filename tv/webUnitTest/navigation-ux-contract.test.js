@@ -17,7 +17,8 @@ test('page entry prioritizes usable primary controls',()=>{
   assert(app.includes("route==='sources'&&remoteSourceId===null"));
   assert(app.includes("[data-source]:not([disabled])"));
   assert(app.includes("route==='library'"));
-  assert(app.includes("[data-queue-command=\"library-play-all\"]:not([disabled])"));
+  assert(app.includes("route==='library')first=page.querySelector('.library-grid [data-detail]:not([disabled])')"));
+  assert(!app.includes("first=page.querySelector('[data-queue-command=\"library-play-all\"]"),'Library must not open on Play all');
   assert(app.includes("[data-device-source]:not([disabled]),[data-action=\"refresh-devices\"]:not([disabled])"));
   assert(app.includes("[data-queue-control$=\":play\"]:not([disabled]),[data-queue-control$=\":replay\"]:not([disabled])"));
   assert(app.includes("[data-transfer=\"resume\"]:not([disabled]),[data-transfer=\"retry\"]:not([disabled]),[data-transfer=\"pause\"]:not([disabled])"));

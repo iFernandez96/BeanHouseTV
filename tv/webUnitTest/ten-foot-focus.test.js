@@ -70,3 +70,20 @@ test('saved-video rows show the app focus ring',()=>{
   assert.match(css,/\.storage-cleanup-row:focus\{outline:3px solid #fff1d3;outline-offset:2px;box-shadow:0 0 0 6px rgba\(230,123,71,\.3\)\}/);
   assert(css.includes('.primary:focus,.secondary:focus,.tile:focus,.toggle-row:focus{border-color:transparent;outline:3px solid #fff1d3;outline-offset:2px;box-shadow:0 0 0 6px rgba(230,123,71,.3)}'),'row focus mirrors the shared button focus');
 });
+
+// "Play all" replaces the whole Up Next list with one OK press, so it must
+// never be where focus lands when a page or folder opens.
+test('Library opens on the first video, not on Play all',()=>{
+  const playAll={[anyButton]:'play-all'};
+  assert.deepEqual(harness({route:'library'},{'.library-grid [data-detail]:not([disabled])':'first-video',...playAll}),['first-video']);
+  assert.deepEqual(harness({route:'library'},{'[data-action="clear-library-view"]:not([disabled])':'clear-filters',...playAll}),['clear-filters'],'no matches: the safe control is Clear filters');
+  assert.deepEqual(harness({route:'library'},{[anyButton]:'browse-sources'}),['browse-sources'],'empty library: the only control');
+});
+
+test('a source folder opens on its first item; an empty folder on the Up card',()=>{
+  const playAll={[anyButton]:'play-all'};
+  assert.deepEqual(harness({route:'sources',remoteSourceId:'pc'},{'.source-grid [data-source-dir]:not([disabled])':'first-folder','.source-grid button:not([disabled])':'up-card',...playAll}),['first-folder']);
+  assert.deepEqual(harness({route:'sources',remoteSourceId:'pc'},{'.source-grid [data-stream]:not([disabled])':'first-video',...playAll}),['first-video']);
+  assert.deepEqual(harness({route:'sources',remoteSourceId:'pc'},{'.source-grid button:not([disabled])':'up-card',...playAll}),['up-card']);
+  assert.deepEqual(harness({route:'sources'},{'[data-source]:not([disabled])':'first-source'}),['first-source']);
+});
