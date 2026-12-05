@@ -1087,6 +1087,7 @@
   function openPhotoViewer(normalized,origin){
     if(!photoView)return{ok:false,code:'photo-unimplemented'};
     cancelPendingMixedPlayback('photo_open');
+    cancelQueueAdvance('photo_open');
     if(playing){mixedTransitioning=true;stopPlayback(false);mixedTransitioning=false;}
     if(photoSession)unmountPhotoSurface('photo_replaced');
     modalRoot.innerHTML='';
@@ -1112,6 +1113,7 @@
     normalized=photoView.normalizeMediaShow({items:viewerItems,index:selected<0?0:selected,sessionId:'source-'+Date.now()});
     if(!normalized)return false;
     cancelPendingMixedPlayback('source_session_open');
+    cancelQueueAdvance('source_session_open');
     if(playing){mixedTransitioning=true;stopPlayback(false);mixedTransitioning=false;}
     if(photoSession)unmountPhotoSurface('source_session_replaced');
     modalRoot.innerHTML='';photoSession=photoView.createPhotoSession(normalized);photoSessionMode='mixed';photoShownAt=Date.now();photoLastFocus=button&&document.body.contains(button)?button:document.activeElement;
