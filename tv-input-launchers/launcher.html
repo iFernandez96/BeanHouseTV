@@ -4,22 +4,81 @@
 <meta charset="utf-8">
 <title>BeanHouse HDMI __HDMI_NUMBER__</title>
 <style>
-  html, body { margin: 0; height: 100%; background: #14100D; color: #F4EDE4; font: 500 34px sans-serif; }
-  #n { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 22px 40px;
-       border-radius: 999px; background: rgba(42, 34, 28, .95); }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  #n { display: none; position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 22px 40px;
+       border-radius: 999px; background: #2a221c; color: #f4ede4; font: 500 34px sans-serif; }
 </style>
-</head>
-<body>
-<div id="n">Switching to HDMI __HDMI_NUMBER__…</div>
 <script>
 /* Opened by the BeanHouse phone app (REST launch). 2018+ Samsung TVs ignore KEY_HDMI1-4 over the
    network, so this app switches with the TVWindow API, hands the picture to Samsung's TV viewer,
-   then exits. Shows a status line for each outcome so the result can be reported. */
+   then exits. The script sits in <head> so the switch is requested before the page is laid out.
+   The page is plain black; the status pill is only shown when something fails.
+
+   Sequence (unchanged, proven on the TV): VIDEOSOURCE lookup -> setSource(source, .., 'MAIN')
+   -> launch org.tizen.tv-viewer -> exit. Fallback when the viewer cannot be launched: tvwindow.show. */
 (function () {
   var N = __HDMI_NUMBER__;
-  var note = function (t) { document.getElementById('n').textContent = t; };
-  var exitApp = function (delay) {
-    setTimeout(function () { try { tizen.application.getCurrentApplication().exit(); } catch (e) {} }, delay);
+  var VIEWER = 'org.tizen.tv-viewer';
+  var BACK_KEY = 10009;
+  var RUN_DEBOUNCE_MS = 1500;   /* a 'became visible' event this soon after a run started is the same activation */
+  var ANSWER_TIMEOUT_MS = 8000; /* the TV never called back */
+  var FAILURE_SHOW_MS = 4000;   /* how long a failure message stays up before the app exits */
+  var STALE_MS = 4000;          /* a callback or timer this late was held while the app was hidden */
+
+  var gen = 0;          /* run counter: every callback belongs to one run and is ignored once a newer run exists */
+  var startedAt = 0;    /* Date.now() of the newest run (wall clock keeps counting while the app is paused) */
+  var staleBudget = 0;  /* one automatic re-run per activation when a held-back callback shows we were resumed */
+  var timer = null;     /* the single pending watchdog / exit timer */
+  var pendingText = '';
+  var t0 = 0, marks = [];
+
+  /* Timing marks: elapsed ms per stage, kept in memory and written to the console once per run. No network. */
+  var clock = function () { return (window.performance && performance.now) ? performance.now() : Date.now(); };
+  var mark = function (label) { marks.push([label, Math.round(clock() - t0)]); };
+  var report = function () {
+    try { window.bhInputTimings = marks; console.log('[bhInput] HDMI ' + N + ' ' + JSON.stringify(marks)); } catch (e) {}
+  };
+
+  var paint = function (text) {
+    var n = document.getElementById('n');
+    if (!n) return false;
+    n.textContent = text;
+    n.style.display = text ? 'block' : 'none';
+    return true;
+  };
+  /* The script runs before <body> exists; a message raised that early is painted on DOMContentLoaded. */
+  var note = function (text) { pendingText = text; paint(text); };
+  var backdrop = function (value) {
+    try {
+      document.documentElement.style.background = value;
+      if (document.body) document.body.style.background = value;
+    } catch (e) {}
+  };
+
+  var leave = function () {
+    clearTimeout(timer);
+    gen++;
+    mark('exit');
+    report();
+    try { tizen.application.getCurrentApplication().exit(); } catch (e) {}
+  };
+  /* Timers do not run while the TV keeps this app hidden, they fire when it is shown again. A timer that
+     fires long after it was due therefore belongs to an earlier activation and must not act as if on time. */
+  var after = function (ms, mine, onTime) {
+    clearTimeout(timer);
+    var due = Date.now() + ms;
+    timer = setTimeout(function () {
+      if (mine !== gen) return;
+      if (Date.now() - due > STALE_MS) { resumed('timer'); return; }
+      onTime();
+    }, ms);
+  };
+  var fail = function (mine, text) {
+    if (mine !== gen) return;
+    mark('fail');
+    report();
+    note(text);
+    after(FAILURE_SHOW_MS, mine, leave);
   };
   var find = function (list) {
     for (var i = 0; list && i < list.length; i++) {
@@ -27,31 +86,70 @@
     }
     return null;
   };
-  var exitNow = function () { try { tizen.application.getCurrentApplication().exit(); } catch (e) {} };
-  var run = function () {
-  try {
-    tizen.systeminfo.getPropertyValue('VIDEOSOURCE', function (v) {
-      var source = find(v.connected) || find(v.disconnected);
-      if (!source) { note('HDMI ' + N + ' not found'); exitApp(4000); return; }
-      tizen.tvwindow.setSource(source, function () {
-        note('Switched to HDMI ' + N);
-        try {
-          tizen.application.launch('org.tizen.tv-viewer', function () { exitNow(); }, function (e) {
-            note('HDMI ' + N + ' (viewer: ' + (e && e.name) + ')');
-            tizen.tvwindow.show(function () {}, function (e2) { note('Show failed: ' + (e2 && e2.name)); },
-              ['0px', '0px', '1920px', '1080px'], 'MAIN');
-          });
-        } catch (e) { note('Viewer error: ' + e.message); }
-      }, function (e) { note('Switch failed: ' + (e && e.name)); exitApp(5000); }, 'MAIN');
-    }, function (e) { note('Inputs unavailable: ' + (e && e.name)); exitApp(5000); });
-  } catch (e) { note('Error: ' + e.message); exitApp(5000); }
+
+  var run = function (why) {
+    var now = Date.now();
+    if (why === 'visible' && now - startedAt < RUN_DEBOUNCE_MS) return;
+    var mine = ++gen;
+    startedAt = now;
+    staleBudget = why === 'stale' ? 0 : 1;
+    t0 = clock(); marks = []; mark('run:' + why);
+    note(''); backdrop('');
+    after(ANSWER_TIMEOUT_MS, mine, function () { fail(mine, 'HDMI ' + N + ': the TV did not answer'); });
+    try {
+      tizen.systeminfo.getPropertyValue('VIDEOSOURCE', function (v) {
+        if (mine !== gen) return;
+        mark('sources');
+        var source = find(v.connected) || find(v.disconnected);
+        if (!source) { fail(mine, 'HDMI ' + N + ' not found'); return; }
+        tizen.tvwindow.setSource(source, function () {
+          if (mine !== gen) return;
+          mark('switched');
+          var launchAt = Date.now();
+          after(ANSWER_TIMEOUT_MS, mine, function () { fail(mine, 'HDMI ' + N + ': the TV viewer did not open'); });
+          try {
+            tizen.application.launch(VIEWER, function () {
+              if (mine !== gen) return;
+              mark('viewer');
+              /* Launching the viewer hides this app. If this callback was only delivered when the app was
+                 opened again, exiting now would cancel the new switch: start over instead. */
+              if (Date.now() - launchAt > STALE_MS) { resumed('viewer'); return; }
+              leave();
+            }, function (e) {
+              if (mine !== gen) return;
+              mark('viewer-failed:' + (e && e.name));
+              try {
+                tizen.tvwindow.show(function () {
+                  if (mine !== gen) return;
+                  /* Working fallback: stay open on purpose, this page now carries the picture. */
+                  clearTimeout(timer);
+                  backdrop('transparent');
+                  mark('window');
+                  report();
+                }, function (e2) { fail(mine, 'Show failed: ' + (e2 && e2.name)); },
+                  ['0px', '0px', '1920px', '1080px'], 'MAIN');
+              } catch (e3) { fail(mine, 'Show failed: ' + e3.message); }
+            });
+          } catch (e) { fail(mine, 'Viewer error: ' + e.message); }
+        }, function (e) { fail(mine, 'Switch failed: ' + (e && e.name)); }, 'MAIN');
+      }, function (e) { fail(mine, 'Inputs unavailable: ' + (e && e.name)); });
+    } catch (e) { fail(mine, 'Error: ' + e.message); }
   };
-  run();
+  /* A callback or timer of the current run arrived far too late: the app was hidden and has been opened
+     again. Switch again (once); if that already happened, just get out of the way. */
+  var resumed = function (what) {
+    mark('stale:' + what);
+    if (staleBudget > 0) run('stale'); else leave();
+  };
+
+  document.addEventListener('DOMContentLoaded', function () { if (pendingText) paint(pendingText); });
   /* If the TV resumes this app instead of starting it fresh, switch again. */
-  document.addEventListener('visibilitychange', function () {
-    if (!document.hidden) { note('Switching to HDMI ' + N + '\u2026'); run(); }
-  });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) run('visible'); });
+  /* Back always gets out, also when a failure message is showing or the fallback window is up. */
+  document.addEventListener('keydown', function (e) { if (e.keyCode === BACK_KEY) leave(); });
+  run('start');
 })();
 </script>
-</body>
+</head>
+<body><div id="n"></div></body>
 </html>
