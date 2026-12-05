@@ -26,8 +26,11 @@ includes('grid-template-columns:repeat(5,max-content);');
 includes('justify-content:center;');
 includes('.player-action[data-player="queue"],\n.player-action[data-player="more"],\n.player-action[data-player="close"]{');
 includes('position:absolute;');
-includes('.player-action[data-player="queue"]{right:190px;min-width:122px}');
-includes('.player-action[data-player="more"]{right:94px}');
+includes('.player-action[data-player="queue"]{right:248px;min-width:170px}');
+includes('.player-action[data-player="more"]{right:124px}');
+// Ten-foot type: the right-hand utilities are sized for 24 px labels, so each
+// one starts a full button width (112 px) plus a 12 px gap after the last.
+includes('min-width:112px;');
 includes('.player-action[data-player="close"]{right:0;color:rgba(255,220,207,.72)}');
 
 // Focus is a fixed-size ring. It must never scale or translate an item because

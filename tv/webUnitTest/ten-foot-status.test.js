@@ -66,6 +66,8 @@ test('an unconfigured TV does not attempt a source fetch and offers set-up inste
   assert(guard>0&&guard<source.indexOf('fetchWithTimeout('),'the configuration check precedes the request');
   assert(source.includes("sourceError='This TV is not connected yet'"));
   assert(app.includes('<button class="primary action" data-route="settings">Set up connection</button>'));
+  const devices=app.slice(app.indexOf('function loadDevices(){'));
+  assert(devices.indexOf('if(!connectionConfigured()){')<devices.indexOf('fetchWithTimeout('),'Devices does not fetch either');
   assert(app.includes("route==='settings'&&!connectionConfigured())first=page.querySelector('[data-endpoint-action=\"change\"]:not([disabled])')"));
 });
 
