@@ -30,7 +30,7 @@ function harness(options){
     cleanupFailedPlayback(){ctx.playing=false;ctx.playerItem=null;},restorePlayerContext(){return null;},showQueueUnavailable(){},
     escapeHtml(value){return String(value);},closeModal(){},playMedia(){},
     modalRoot:{innerHTML:'',querySelector(){return{focus(){}};}},
-    cancelQueueAdvance(){},clearPreparationPoll(){},pauseDirectTransfer(){},persistTransfer(){},persistTransferQueue(){},persistPlaybackQueue(){},persistNetworkDiagnostic(){},persistLogQueue(){}
+    cancelQueueAdvance(){},clearPreparationPoll(){},flushThumbnailWork(){},pauseDirectTransfer(){},persistTransfer(){},persistTransferQueue(){},persistPlaybackQueue(){},persistNetworkDiagnostic(){},persistLogQueue(){}
   };
   vm.createContext(ctx);
   vm.runInContext(['resumePositionReadable','failPlayback','lifecycleCheckpoint','suspendPlaybackForBackground'].map(fn).join('\n'),ctx);
