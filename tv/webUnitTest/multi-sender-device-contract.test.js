@@ -42,6 +42,8 @@ function functionSource(name) {
   };
   vm.runInNewContext([
     functionSource('sourceDeviceList'),
+    functionSource('prunedSourceDevices'),
+    functionSource('sourceSeenStamp'),
     functionSource('persistSourceDevices'),
     functionSource('mergeSourceDeviceState'),
     functionSource('mergeSourceDevices'),
@@ -76,6 +78,8 @@ function functionSource(name) {
   };
   vm.runInNewContext([
     functionSource('sourceDeviceList'),
+    functionSource('prunedSourceDevices'),
+    functionSource('sourceSeenStamp'),
     functionSource('persistSourceDevices'),
     functionSource('mergeSourceDeviceState'),
     functionSource('mergeSourceDevices'),

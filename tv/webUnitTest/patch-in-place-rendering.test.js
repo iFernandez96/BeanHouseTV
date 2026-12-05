@@ -44,7 +44,8 @@ for (const name of ['decorateMediaAvailability', 'enhanceLibraryGrouping', 'queu
   let renders = 0, logs = 0, persisted = 0;
   const context = {
     plainObject(value) { return !!value && typeof value === 'object' && !Array.isArray(value); },
-    sourceDevicesById: { phone: { id: 'phone', name: 'Phone', online: true, available: true, catalogUrl: 'http://phone/catalog' } },
+    // lastSeenAt is stamped at boot for every cached device; it is refreshed at most once a day.
+    sourceDevicesById: { phone: { id: 'phone', name: 'Phone', online: true, available: true, catalogUrl: 'http://phone/catalog', lastSeenAt: Date.now() } },
     deviceSources: [], remoteSources: [],
     route: 'devices', remoteSourceId: null, remoteLoading: false, sourceError: '', sourceRequestId: 0,
     safeStoreJson() { persisted += 1; return true; }, logEvent() { logs += 1; },
@@ -52,6 +53,8 @@ for (const name of ['decorateMediaAvailability', 'enhanceLibraryGrouping', 'queu
   };
   vm.runInNewContext([
     functionSource('sourceDeviceList'),
+    functionSource('prunedSourceDevices'),
+    functionSource('sourceSeenStamp'),
     functionSource('persistSourceDevices'),
     functionSource('mergeSourceDeviceState'),
     functionSource('mergeSourceDevices'),
